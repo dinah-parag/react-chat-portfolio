@@ -1,35 +1,36 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import './App.css';
+
+// Hooks do Firebase
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from './firebase';
+
+// Nossos componentes
+import SignIn from './components/SignIn';
+import ChatRoom from './components/ChatRoom';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // O hook useAuthState fica "ouvindo" o Firebase.
+  // user: contém os dados do usuário se ele estiver logado.
+  // loading: é verdadeiro enquanto o firebase está carregando.
+  const [user, loading] = useAuthState(auth);
+
+  if (loading) {
+    return <div>Carregando...</div>;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="App">
+      <header>
+        <h1>⚛️ React Chat</h1>
+      </header>
+      
+      <section>
+        {/* IF TERNÁRIO: Tem usuário? Mostra Chat. Não tem? Mostra Login */}
+        {user ? <ChatRoom /> : <SignIn />}
+      </section>
+    </div>
+  );
 }
 
-export default App
+export default App;

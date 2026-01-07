@@ -1,17 +1,19 @@
+// src/firebase.js
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_API_KEY,
-  authDomain: import.meta.env.VITE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_APP_ID
+  apiKey: "AIzaSyCP3pySj3HueeMTdXveGHf5b1_L_BQMcKo",
+  authDomain: "react-chat-portfolio-ca43b.firebaseapp.com",
+  projectId: "react-chat-portfolio-ca43b",
+  storageBucket: "react-chat-portfolio-ca43b.firebasestorage.app",
+  messagingSenderId: "197143332830",
+  appId: "1:197143332830:web:d94964804ad91268537f4f"
 };
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const googleProvider = new GoogleAuthProvider();
+const app = initializeApp(firebaseConfig); // Inicia o app
+
+export const auth = getAuth(app);          // Exporta Autenticação
+export const db = getFirestore(app);       // Exporta Banco de Dados
+export const googleProvider = new GoogleAuthProvider(); // Exporta Login Google
