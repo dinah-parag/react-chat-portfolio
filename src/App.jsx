@@ -19,6 +19,8 @@ function App() {
     return <div>Carregando...</div>;
   }
 
+
+  
   return (
     <div className="App">
       <header>
@@ -31,6 +33,9 @@ function App() {
       </section>
     </div>
   );
+
+  
 }
 
 export default App;
+
